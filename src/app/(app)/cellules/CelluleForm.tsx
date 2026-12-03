@@ -1,0 +1,3 @@
+"use client";
+import { createCellule } from "./actions";
+export default function CelluleForm(){return(<form action={createCellule} className="card form-card" style={{marginBottom:24}}><div className="form-grid"><div className="form-field"><label className="form-label">Nom</label><input name="nom" required className="form-input"/></div><div className="form-field"><label className="form-label">Responsable</label><input name="responsable" className="form-input"/></div><div className="form-field"><label className="form-label">Zone</label><input name="zone" className="form-input"/></div><div className="form-actions"><button className="btn btn-primary">Enregistrer</button></div></div></form>)}

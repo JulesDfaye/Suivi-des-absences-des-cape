@@ -1,0 +1,3 @@
+"use client";
+export default function ExportButtons({query}:{query:Record<string,string|undefined>}){const params=new URLSearchParams(Object.entries(query).filter(([,v])=>v) as any).toString();
+ return(<div className="form-actions" style={{marginTop:16}}><a className="btn btn-primary" href={`/api/rapports/excel?${params}`}>Exporter en Excel</a><button className="btn btn-secondary" onClick={()=>window.print()}>Exporter en PDF / Imprimer</button></div>)}

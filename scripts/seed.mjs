@@ -1,0 +1,10 @@
+import { Pool } from "@neondatabase/serverless";
+import bcrypt from "bcryptjs";
+import "dotenv/config";
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+const hash = await bcrypt.hash("AdminGossas2026!", 12);
+await pool.query(`INSERT INTO cellules (nom,responsable,zone) VALUES ($1,$2,$3) ON CONFLICT (nom) DO NOTHING`,["CAP Gossas Centre","Superviseur CAP","Gossas"]);
+await pool.query(`INSERT INTO users (email,name,password_hash,role) VALUES ($1,$2,$3,$4) ON CONFLICT (email) DO NOTHING`,["admin@iegossas.sn","Administrateur IEF",hash,"ADMIN_IEF"]);
+await pool.query(`INSERT INTO annees_scolaires (libelle,annee_debut,annee_fin,active) VALUES ($1,$2,$3,true) ON CONFLICT (libelle) DO NOTHING`,["2026-2027",2026,2027]);
+console.log("Administrateur et année scolaire créés.");
+await pool.end();
