@@ -1,0 +1,4 @@
+export const MONTHS=[{value:10,label:"Octobre"},{value:11,label:"Novembre"},{value:12,label:"Décembre"},{value:1,label:"Janvier"},{value:2,label:"Février"},{value:3,label:"Mars"},{value:4,label:"Avril"},{value:5,label:"Mai"},{value:6,label:"Juin"},{value:7,label:"Juillet"}] as const;
+export const isSchoolMonth=(m:number)=>MONTHS.some(x=>x.value===m);
+export const civilYearForSchoolYear=(start:number,month:number)=>{if(!isSchoolMonth(month))throw new Error("Mois hors période scolaire");return month>=10?start:start+1};
+export function absencePeriod(dateIso:string,start:number){const d=new Date(`${dateIso}T00:00:00Z`);if(Number.isNaN(d.getTime()))throw new Error("Date invalide");const month=d.getUTCMonth()+1;return{month,year:civilYearForSchoolYear(start,month)}}

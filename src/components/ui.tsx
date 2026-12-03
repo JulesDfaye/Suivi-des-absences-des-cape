@@ -1,0 +1,3 @@
+export function StatCard({label,value,trend,variant}:{label:string;value:string|number;trend?:string;variant?:string}){return(<article className={`kpi-card ${variant?`is-${variant}`:""}`}><p className="kpi-label">{label}</p><p className="kpi-value numeric">{value}</p>{trend&&<span className="kpi-trend">{trend}</span>}</article>)}
+export function PageHeader({title,description,actions}:{title:string;description?:string;actions?:React.ReactNode}){return(<div className="page-header"><div><h2 className="page-title">{title}</h2>{description&&<p className="page-description">{description}</p>}</div>{actions&&<div className="topbar-actions">{actions}</div>}</div>)}
+export function EmptyState({message}:{message:string}){return<div className="empty-state">{message}</div>}

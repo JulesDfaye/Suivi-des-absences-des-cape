@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+import { queryOne } from "@/lib/db";
+export async function GET(){try{const r=await queryOne<{database:string;version:string}>("SELECT current_database() AS database, version() AS version");return NextResponse.json({status:"ok",database:r?.database,postgres:r?.version})}catch(e){return NextResponse.json({status:"error",message:e instanceof Error?e.message:"Erreur"},{status:500})}}
