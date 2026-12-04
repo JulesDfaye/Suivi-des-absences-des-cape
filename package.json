@@ -2,13 +2,15 @@
   "name": "suivi-absences-enseignants-ie-gossas",
   "version": "1.0.0",
   "private": true,
-  "allowScripts": 
+  "allowScripts": [
     "esbuild"
- 
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start"
+  }
+}
     "test": "vitest run",
     "db:test": "node scripts/test-connection.mjs",
     "db:init": "node scripts/init-db.mjs",
