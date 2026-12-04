@@ -2,7 +2,7 @@
   "name": "suivi-absences-enseignants-ie-gossas",
   "version": "1.0.0",
   "private": true,
-  "allowScripts": [
+  "allowScripts": 
     "esbuild"
  
   "scripts": {
